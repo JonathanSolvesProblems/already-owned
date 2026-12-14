@@ -12,7 +12,7 @@ The claim folder, as it sits in Files:
       - 20240815_190211.jpg, 20240903_121544.jpg, 20250412_101233.jpg and the other exhibit photos
       - vacuum-invoice-2024-09-02.pdf and the other receipts
 
-The document. With nine rows and eleven exhibits it is saved in four parts, each read back after saving: six rows, then three rows with the totals, then ten exhibit lines, then the last one. The four are shown here as one:
+The document. With nine rows and eleven exhibits it is saved in six parts, each read back after saving: three rows, three rows, three rows with the totals, five exhibit lines, five more, then the last one. The six are shown here as one:
 
 > **Contents claim, water loss of 2026-03-14**
 >

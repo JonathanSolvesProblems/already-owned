@@ -8,10 +8,10 @@ Effect and approval are the catalog's own values. Read steps need no approval. E
 | --- | --- | --- | --- | --- |
 | U1, A1, C3 read the ledger | `file-agent` | `file-workflow` get-user-dir, `ug-filesystem` find, ls, cat | read | none |
 | U2, C3 category names | `photo-agent` | `ug-photo` object-albums, search-classify, search-picture | read | none |
-| U3 photos per category, and C3 when no inventory exists | `photo-agent` | `ug-photo` search-picture by recognized object, by text in the photo, by capture time, search-screen by keyword, vision-vlm, meta | read | none |
+| U3 photos per category or type, and C3 when no inventory exists: one search, then a description of the paths it returned | `photo-agent` | `ug-photo` search-picture by recognized object, by text in the photo, by capture time, search-screen by keyword; then vision-vlm, meta | read | none |
 | U4, C6 receipt files | `file-agent` | `file-workflow` get-user-dir, `ug-filesystem` find by type and date; in C6 also `ug-filemgr` tag-get-by-name and tag-list-file, to try tagged receipts first | read | none |
 | U5, C6 photographed receipts | `photo-agent` | `ug-photo` search-picture by text in the photo, vision-ocr | read | none |
-| U6, C6 purchase lines | `document-agent` | `ug-document` extract with the receipt and invoice schemas | read | none |
+| U6, C6 receipt text, one file per delegation (the Skill reads the purchase lines) | `document-agent` | `ug-document` qa with full content read | read | none |
 | U6 fallback for an image | `photo-agent` | `ug-photo` vision-ocr | read | none |
 | U9 folder | `file-agent` | `ug-filesystem` mkdir | state change | gateway |
 | U10 dated album | `photo-agent` | `ug-photo` create-album | state change | workflow |
@@ -19,9 +19,12 @@ Effect and approval are the catalog's own values. Read steps need no approval. E
 | U12 ledger page | `knowledge-agent` | `ug-knowledge` save-text | state change | workflow |
 | U12, C9 read-back of what was saved | `file-agent` | `ug-filesystem` cat, stat | read | none |
 | C2 find and transcribe a recording | `file-agent`, `knowledge-agent` | `file-workflow` get-user-dir, `ug-filesystem` find by type and date, `ug-knowledge` audio-transcription | read | none |
-| C4a damage photos | `photo-agent` | `ug-photo` search-picture by capture time, vision-vlm, meta | read | none |
-| C4b pre-loss proof | `photo-agent` | `ug-photo` search-picture by recognized object, text in the photo, capture time, search-screen by keyword, vision-vlm, meta | read | none |
-| C4b second pass | `photo-agent` | `ug-photo` vision-vlm and meta on paths already returned | read | none |
+| C4a damage photos, listed | `file-agent` | `ug-filesystem` find by the date in the file name (else modification date) and type, oldest first, one day at a time, next page after the last name listed | read | none |
+| C4a damage photos, described | `photo-agent` | `ug-photo` vision-vlm and meta on the listed paths | read | none |
+| C4b pre-loss proof, the photos closest to the loss | `file-agent` | `ug-filesystem` find by the date in the file name (else modification date) and type, newest first, next page after the last name listed | read | none |
+| C4b pre-loss proof, search | `photo-agent` | `ug-photo` search-picture by recognized object, text in the photo, capture time, search-screen by keyword | read | none |
+| C4b description | `photo-agent` | `ug-photo` vision-vlm and meta on the paths the searches returned (Photo Recognition skill loaded first) | read | none |
+| C4b capture time from the second copy | `photo-agent` | `ug-photo` meta on the other path of a photo found in two folders | read | none |
 | U6b, C6 receipt-first photo search | `photo-agent` | `ug-photo` search-picture by text in the photo and by capture time, vision-vlm, meta | read | none |
 | C5 camera events | `security-monitor-agent` | `ug-surveillance` cameras, event-timeline, event-evidence with snapshots for user review | read | none |
 | C8 opening draft, translated copy | `document-agent` | `ug-document` writing, translate | mixed | gateway |

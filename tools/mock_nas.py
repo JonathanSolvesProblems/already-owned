@@ -33,8 +33,10 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skill" / "home-contents-inventory" / "SKILL.md"
 DATA = ROOT / "tests" / "rehearsal"
+# The rehearsal was built and run against the Round 1 package (0.2.0). The Skill's instructions were rewritten
+# for the NAS after the first test session, so the mock keeps the copy of SKILL.md it was written for.
+SKILL = DATA / "skill-0.2.0" / "SKILL.md"
 
 KEYS = [  # template id, a phrase only that template contains
     ("U1", "find the folder named Home Contents in it"),

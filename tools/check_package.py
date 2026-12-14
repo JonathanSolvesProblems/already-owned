@@ -63,8 +63,14 @@ def main() -> int:
     check("cli.invoke" not in text, "no direct CLI call")
     writes = [body for _, body in delegations
               if re.search(r"\b(Create|Save|Copy each file|attach that tag)\b", body)]
-    check(all("request user approval first" in body for body in writes),
+    # a gateway write asks through the expert; a knowledge save (workflow approval) is approved by the user in the
+    # conversation before it is delegated, and the instruction says so
+    check(all("request user approval first" in body or "The user approved this save in the conversation" in body
+              for body in writes),
           "every write delegation asks for approval first", f"{len(writes)} writes")
+    check(all("The user approved this save in the conversation" not in body or "knowledge-agent" in tgt
+              for tgt, body in delegations),
+          "only knowledge saves rely on approval given in the conversation")
 
     steps = re.findall(r"^\*\*([UAC]\d+[ab]?)\. ", text, flags=re.M)
     print(f"\n{len(steps)} steps, {len(delegations)} delegations, {len(targets)} experts, "

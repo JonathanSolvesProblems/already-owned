@@ -10,6 +10,22 @@ Anyone who keeps their phone photos and receipts on the NAS and would have to pr
 - **Any time**, ask "what do I own in the basement". It answers from the saved list, with the proof behind each item, and searches nothing.
 - **After a loss**, say "I had a flood on March 14 in the basement, list what I lost". You can type what was lost, or walk through the room and say it into a voice note. It also shows you belongings that appear in your photos of that room from before the loss and that you did not mention, because nobody remembers a whole room. It finds, for each item in that room, a photo taken before that date, the receipt if you have one, the damage photos taken after, and camera events if it was a break-in or if you agree to include them. You confirm the list and fill in any values, then approve the writes: the claim folder, the copies of the exhibits, the document and the album. A long document is saved in parts. You choose whether the exhibits are copied into the folder (the NAS may ask once per file) or left where they are with their SHA-256 recorded. What you get is one claim folder you can attach to your insurer's email as it is: the contents claim document, a copy of every photo and receipt it cites, and a SHA-256 value for each file so anyone can check later that nothing was changed since the folder was made. Your originals stay where they were.
 
+## Install and set up
+
+- Install: in Uliya, paste the install prompt from the Skill's page on Skills Hub ("Please install 10147216/home-contents-inventory according to ..."). It needs no account, key or outside service.
+- Photos: install the Photos app from App Center if it is not there (it was not on the test NAS). Its library is your Photos folder.
+- Recognition: in Model Manager, install image recognition and text recognition, then turn both on in Photos > Settings > AI settings. On the test NAS both were off until then. Image recognition lets the Skill find and describe belongings; text recognition lets it read receipts that are photos.
+- Nothing else to configure. The Home Contents folder, the albums and the home-contents tag are created on the first run that needs them, each after you approve it.
+- Reading the list yourself: Files does not preview Markdown on the NAS, so open the dated pages with the TextEdit app from App Center, download them, or just ask "what do I own in the basement" and the Skill reads every page back as one list.
+
+## Remove
+
+- Remove the Skill from the Skills page in Uliya. What it wrote stays yours and is left in place: the Home Contents folder and its pages, the albums, the home-contents tags and any claim folders. Delete them by hand if you no longer want them; the Skill never deletes anything, and its exhibit copies are copies, so removing them leaves your originals untouched.
+
+## Check that it works
+
+- The test cases, with what each should give, are in the test plan ([test-plan.md](test-plan.md)), and a finished claim is shown in [sample-claim.md](sample-claim.md). A quick check after install: say "what do I own in the basement". With no inventory yet it says the list is empty and offers an update; it never makes one up.
+
 ## Before the first run
 
 - Let the Photos app finish recognizing your library. Until it has, the Skill finds little and says so.
